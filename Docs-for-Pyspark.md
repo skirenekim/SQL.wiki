@@ -6,3 +6,5 @@ Pyspark
 5. createOrReplaceTempView() -> sql로 보기
 6. COUNT/AVG/SUM AS 
 7. END
+8. groupBy +agg. 
+9. alias
