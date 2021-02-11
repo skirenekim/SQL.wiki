@@ -150,7 +150,7 @@ ORDER BY
 <p> countDistinct is an aggregate function(agg), which returns the number of items in a group. <br />
 
 ```
-#countDistinct
+#countDistinct/sumDistint
 
 load_schema.**(spark, '', '', '', '', '')
     .select()
@@ -182,7 +182,14 @@ load.schema.**(spark, '', '', '', '', '')\
 
 ## 7. .agg
 
-3. ORDER BY, GROUP BY
+<details>
+
+<p> Aggregating function. 
+</details>
+
+
+## 8. orderBy (ORDER BY), groupBy (GROUP BY), partitionBy
+
 7. END
-8. groupBy +agg. 
+
 9. withColumnRenamed/ withColumn / alias(rename the data frame column while displaying its content)
