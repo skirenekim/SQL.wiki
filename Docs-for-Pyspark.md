@@ -149,7 +149,7 @@ ORDER BY
 ).show(10, False)
 ```
 
-<p> countDistinct is an aggregate function(agg), which returns the number of items in a group. <br />
+<p> countDistinct is an aggregate function(agg), which returns the number of items in a group. This function returns the number of distinct elements in a group. This does not leave one but completely removes not distinct ones (Two James with same values - Remove James instead of removing one James and leaving the other same James)<br />
 
 ```
 #countDistinct/sumDistint
