@@ -180,7 +180,6 @@ load.schema.**(spark, '', '', '', '', '')\
     .selectExpr('avg(**)', 'count(distinct(**)) as CountDistinct')
     .show()
 ```
-
 </detail>
 
 
