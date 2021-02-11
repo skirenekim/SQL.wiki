@@ -170,6 +170,7 @@ load_schema.**(spark, '', '', '', '', '')
 <details>
 
 <p> We can treat selectExpr() as a simple way to build up complex expressions that create new DF. Also, we can specify aggregations(agg) over the entire DF. This shortens sql process <br />
+
 ```
 load.schema.**(spark, '', '', '', '', '')\
     .selectExpr('*', '((A = B) as booleanResult')\
