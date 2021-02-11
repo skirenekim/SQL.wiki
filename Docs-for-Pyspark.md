@@ -2,6 +2,8 @@
 
 <details>
 <summary>Prerequisite libraries</summary>
+By default, Spark is case insensitive (change set spark.sql.caseSensitive true)
+
 
 _code formatter for Jupyter lab_
 > %load_ext lab_black
@@ -174,7 +176,7 @@ load.schema.**(spark, '', '', '', '', '')\
     .show()
 
 load.schema.**(spark, '', '', '', '', '')\
-    .selectExpr('avg(**)', 'count(distinct(**)) as CountDististinct')
+    .selectExpr('avg(**)', 'count(distinct(**)) as CountDistinct')
     .show()
 ```
 </detail>
@@ -184,7 +186,17 @@ load.schema.**(spark, '', '', '', '', '')\
 
 <details>
 
-<p> Aggregating function. 
+<p> Aggregating function. It always comes after 'groupBy'. <br /> 
+
+```
+load_schema.ingame(spark, '', '', '', '', '')\
+    .select('', '', '', '').dropDuplicates()\
+    .groupBy('', '').agg(F.count(F.col('accountId')).alias('Count'))\
+    .orderBy('', ascending=False)\
+    .show(10,False)
+
+```
+
 </details>
 
 
@@ -193,3 +205,5 @@ load.schema.**(spark, '', '', '', '', '')\
 7. END
 
 9. withColumnRenamed/ withColumn / alias(rename the data frame column while displaying its content)
+
+10. column name regex 
