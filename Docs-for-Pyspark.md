@@ -4,7 +4,6 @@
 <summary>Prerequisite libraries</summary>
 By default, Spark is case insensitive (change set spark.sql.caseSensitive true)
 
-
 _code formatter for Jupyter lab_
 > %load_ext lab_black
 
@@ -89,7 +88,7 @@ load_schema.**(spark, '', '', '', '')\
     .select()\
     .groupBy()\
     .orderBy()\
-    .sort(F.desc(''))\ # descending order acsd for ascending order 
+    .sort(F.desc(''))\ # descending order (by default, it's ascending order)
     .show(10, False) 
 ```
 
@@ -188,27 +187,103 @@ load.schema.**(spark, '', '', '', '', '')\
 
 <details>
 
-<p> Aggregating functions. It always comes after 'groupBy'. <br /> 
+<p> Aggregating functions. It always comes after 'groupBy'. Using agg() function, you can calculate more than one aggregate(sum, count, avg, min, max etc.) at a time. <br /> 
 
 ```
+#Example_1
 load_schema.ingame(spark, '', '', '', '', '')\
     .select('', '', '', '').dropDuplicates()\
     .groupBy('', '').agg(F.count(F.col('accountId')).alias('Count'))\
     .orderBy('', ascending=False)\
     .show(10,False)
 
+
+#Example_2
+ .groupBy('department')\
+ .agg(F.sum(F.col('salary').alias('SalarySum'),\
+      F.avg(F.col('salary').alias('SalaryAvg'),\
+ .where(F.col('') >= 50000)\
+ .show()
 ```
+
+Reference: https://sparkbyexamples.com/pyspark/pyspark-groupby-explained-with-example/
 
 </details>
 
 
-## 8. groupBy(GROUP BY), orderBy(ORDER BY), partitionBy
+## 8. groupBy(GROUP BY), orderBy(ORDER BY)
+<details>
+
+<p>1. groupBy: collect the identical data into groups on DF and perform aggregate functions on the grouped data. <br />
+
+<p>2. orderBy: provides same function as sort() - sort one or more columns (both are ascending by default)  <br />
+
+`ASC/DESC` 
+`asc_nulls_first()` 
+`asc_nulls_last()`
+
+```
+.orderBy('', ascending = False)
+```
+
+</details>
+
+## 9. OVER, PARTITION BY 
+
+<details>
+<p> OVER() determines the partitioning and ordering of a rowset before the associated window function is applied. You can use the OVER clause with functions to compute aggregated values. <br />
+
+```
+OVER (   
+       [ <PARTITION BY clause> ]  
+       [ <ORDER BY clause> ]   
+       [ <ROW or RANGE clause> ]  
+      )  
+```
+
+<p> Example <br />
+
+```
+load_schema.lobby(spark, '', '', '', '', '')\
+    .select('date', 'Time', 'Type', 'Id').dropDuplicates()\
+    .createOrReplaceTempView('ban')
+
+
+spark.sql(
+   """
+SELECT date, Type, COUNT(distinct ID) AS distinctID
+FROM(
+     SELECT date, ID, FIRST_VALUE(Type) OVER(PARTITION BY date, ID ORDER BY Time) AS Type 
+     FROM ban)
+
+# FIRST_VALUE() function is a window function that returns the first value in an ordered partition of a result set. 
+```
+
+***
+
+<p> Reference: <br />
+<p>https://codingsight.com/grouping-data-using-the-over-and-partition-by-functions/ <br />
+<p>https://docs.microsoft.com/en-us/sql/t-sql/queries/select-over-clause-transact-sql?view=sql-server-ver15 <br /> 
+<p>https://www.sqlservertutorial.net/sql-server-window-functions/sql-server-first_value-function/ <br />
+
+</details>
+
+## 10. CASE, WHEN, ELSE, THEN, END
 
 <details>
 
-<p>groupBy: collect the identical data into groups on DF and perform aggregate functions on the grouped data 
-7. END
+<p> `CASE` statement is SQL's way of handling `IF/THEN` logic. It is followed by at least one pair of `WHEN` and `THEN` statements. Every `CASE` statement must end with the `END` statement. <br />
 
-9. withColumnRenamed/ withColumn / alias(rename the data frame column while displaying its content)
+</details>
 
-10. column name regex 
+
+## 9. withColumnRenamed/ withColumn / alias
+
+<details>
+
+<p> alias - rename the data frame column while displaying its content) <br />
+
+</details>
+
+
+## 10.  row value regex 
