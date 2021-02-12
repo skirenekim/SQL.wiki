@@ -272,16 +272,70 @@ FROM(
 
 <details>
 
-<p> `CASE` statement is SQL's way of handling `IF/THEN` logic. It is followed by at least one pair of `WHEN` and `THEN` statements. Every `CASE` statement must end with the `END` statement. <br />
+`CASE` statement is SQL's way of handling `IF/THEN` logic. It is followed by at least one pair of `WHEN` and `THEN` statements.
 
+
+Every `CASE` statement must end with the `END` statement.
+
+
+`ELSE` statement is optional. It captures values not specified in the `WHEN/THEN` statement.
+</details>
+
+```
+Example_1
+
+spark.sql(
+   """
+SELECT date, 
+       COUNT(distinct Account) AS CountAccount,
+       COUNT(distinct CASE WHEN os_loc = 'kr' THEN Account END) AS CountKrAccount,
+       COUNT(distinct CASE WHEN os_loc = 'kr' THEN Account END)/COUNT(distinct Account) AS KRatio
+
+FROM dfcreatedfromschema
+
+
+#Example_2
+
+SELECT player_name,
+       weight,
+       CASE WHEN weight > 250 THEN 'over 250'
+            WHEN weight > 200 AND weight <= 250 THEN '201-250'
+            WHEN weight > 175 AND weight <= 200 THEN '176-200'
+            ELSE '175 or under' END AS weight_group
+FROM benn.college_football_players
+```
 </details>
 
 
-## 9. withColumnRenamed/ withColumn / alias
+## 9. withColumnRenamed / alias / withColumn
 
 <details>
 
-<p> alias - rename the data frame column while displaying its content) <br />
+'withColumnRenamed()' rename DF columns. 
+
+`alias()` rename the data frame column while displaying its content
+
+`withColumn()` is a transformation function of DF which is used to change or update the value, convert the datatype of an existing. DF column, and add/create a new column.
+```
+# Change the datatype from string to integer 
+.withColumn('salary', col('salary').cast('Integer'))
+
+# Update the value of an existing column
+.withColumn('salary', col('salary')*100)
+
+# Create a new column from an existing column (Changes existing column)
+.withColumn('CopiedColumn', col('salary')* -1)
+> creates a new column “CopiedColumn” by multiplying “salary” column with value -1.
+
+# Add a new column 
+.withColumn('newColumn', lit('happy'))
+> lit() function is used to add a constant value to a DF column
+> if you accidentally put existing column then it updates the value of that column.
+
+```
+
+***
+Reference: https://sparkbyexamples.com/pyspark/pyspark-withcolumn/
 
 </details>
 
