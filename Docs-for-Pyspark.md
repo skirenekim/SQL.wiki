@@ -93,7 +93,7 @@ load_schema.**(spark, '', '', '', '')\
     .show(10, False) 
 ```
 
-<p> You can make it more neat with orderBy('') <br />
+<p> You can make it more neat with orderBy(''). By default, it is ascending order. <br />
 
 ```
 load_schema.**(spark, '', '', '', '')\
@@ -188,7 +188,7 @@ load.schema.**(spark, '', '', '', '', '')\
 
 <details>
 
-<p> Aggregating function. It always comes after 'groupBy'. <br /> 
+<p> Aggregating functions. It always comes after 'groupBy'. <br /> 
 
 ```
 load_schema.ingame(spark, '', '', '', '', '')\
@@ -202,8 +202,11 @@ load_schema.ingame(spark, '', '', '', '', '')\
 </details>
 
 
-## 8. orderBy (ORDER BY), groupBy (GROUP BY), partitionBy
+## 8. groupBy(GROUP BY), orderBy(ORDER BY), partitionBy
 
+<details>
+
+<p>groupBy: collect the identical data into groups on DF and perform aggregate functions on the grouped data 
 7. END
 
 9. withColumnRenamed/ withColumn / alias(rename the data frame column while displaying its content)
