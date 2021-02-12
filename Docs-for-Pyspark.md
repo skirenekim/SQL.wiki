@@ -77,7 +77,7 @@ load_schema.**(spark, '', '', '', '', '')\
 
 
 
-## 3. **.sort() vs. orderBy('', ascending = False)**
+## 3. **.sort() vs. orderBy('', ascending = False), ORDER BY**
 <details>
 
 <p> .sort() <br />
@@ -102,6 +102,14 @@ load_schema.**(spark, '', '', '', '')\
     .orderBy('', ascending = False)\ # descending order 
     .show(10, False) 
 ```
+
+
+SQL version
+
+```
+ORDER BY sales DESC
+```
+
 </details>
 
 
@@ -124,7 +132,7 @@ load_schema.**(spark, '', '', '', '')\
 </details>
 
 
-## 5. dropDuplicates(), distinct, countDistinct()
+## 5. dropDuplicates(), DISTINCT, countDistinct()
 
 <details>
 
@@ -137,10 +145,10 @@ load_schema.**(spark, ''. '', '', '', '')
     .createOrReplaceTempView()
 
 
-# distinct - you can use this with 'selectExpr' without going to sql 
+# DISTINT - you can use this with 'selectExpr' without going to sql 
 spark.sql(
     """
-SELECT **, **, count(distinct **) as **
+SELECT **, **, COUNT(DISTINCT **) as **
 FROM **
 GROUP BY
 ORDER BY 
@@ -231,7 +239,9 @@ Reference: https://sparkbyexamples.com/pyspark/pyspark-groupby-explained-with-ex
 ## 9. OVER, PARTITION BY 
 
 <details>
-<p> OVER() determines the partitioning and ordering of a rowset before the associated window function is applied. You can use the OVER clause with functions to compute aggregated values. <br />
+
+
+* OVER() determines the partitioning and ordering of a rowset before the associated window function is applied. You can use the OVER clause with functions to compute aggregated values. 
 
 ```
 OVER (   
@@ -241,23 +251,39 @@ OVER (
       )  
 ```
 
-<p> Example <br />
 
+If you do not write anything in `OVER()` it will return the whole table with values you wanted to stitch to the table.
+
+```
+AVG(score) OVER() AS avg_score
+```
+
+
+* `PARTITION BY` + <COL_NAME> will aggregate based on designated COL_NAME. `PARTITION BY` is good for comparing values (Ann vs total_avg, Tom vs. total_avg) within the table.
 ```
 load_schema.lobby(spark, '', '', '', '', '')\
     .select('date', 'Time', 'Type', 'Id').dropDuplicates()\
     .createOrReplaceTempView('ban')
 
 
+# List the first value of 'Type' depending on 'date' and 'ID' then order by 'time'.
 spark.sql(
    """
 SELECT date, Type, COUNT(distinct ID) AS distinctID
 FROM(
-     SELECT date, ID, FIRST_VALUE(Type) OVER(PARTITION BY date, ID ORDER BY Time) AS Type 
+     SELECT 
+        date, 
+        ID, 
+        FIRST_VALUE(Type) OVER(PARTITION BY date, ID ORDER BY Time) AS Type  #you can add DESC after ORDER BY
      FROM ban)
 
-# FIRST_VALUE() function is a window function that returns the first value in an ordered partition of a result set. 
+#showing only up to top two (you can change this)
+WHERE Type <= 2
+ORDERBY 
 ```
+
+
+* `FIRST_VALUE()`, `LAST_VALUE()` function is a window function that returns the first/last value in an ordered partition of a result set. 
 
 ***
 
@@ -272,14 +298,13 @@ FROM(
 
 <details>
 
-`CASE` statement is SQL's way of handling `IF/THEN` logic. It is followed by at least one pair of `WHEN` and `THEN` statements.
+* `CASE` statement is SQL's way of handling `IF/THEN` logic. It is followed by at least one pair of `WHEN` and `THEN` statements.
 
 
 Every `CASE` statement must end with the `END` statement.
 
 
-`ELSE` statement is optional. It captures values not specified in the `WHEN/THEN` statement.
-</details>
+* `ELSE` statement is optional. It captures values not specified in the `WHEN/THEN` statement.
 
 ```
 Example_1
@@ -287,9 +312,9 @@ Example_1
 spark.sql(
    """
 SELECT date, 
-       COUNT(distinct Account) AS CountAccount,
-       COUNT(distinct CASE WHEN os_loc = 'kr' THEN Account END) AS CountKrAccount,
-       COUNT(distinct CASE WHEN os_loc = 'kr' THEN Account END)/COUNT(distinct Account) AS KRatio
+       COUNT(DISTINCT Account) AS CountAccount,
+       COUNT(DISTINCT CASE WHEN os_loc = 'kr' THEN Account END) AS CountKrAccount,
+       COUNT(DISTINCT CASE WHEN os_loc = 'kr' THEN Account END)/COUNT(DISTINCT Account) AS KRatio
 
 FROM dfcreatedfromschema
 
@@ -307,15 +332,16 @@ FROM benn.college_football_players
 </details>
 
 
-## 9. withColumnRenamed / alias / withColumn
+## 11. withColumnRenamed / alias / withColumn
 
 <details>
 
-'withColumnRenamed()' rename DF columns. 
+* `withColumnRenamed()` rename DF columns. 
 
-`alias()` rename the data frame column while displaying its content
+* `alias()` rename the data frame column while displaying its content
 
-`withColumn()` is a transformation function of DF which is used to change or update the value, convert the datatype of an existing. DF column, and add/create a new column.
+* `withColumn()` is a transformation function of DF which is used to change or update the value, convert the datatype of an existing. DF column, and add/create a new column.
+
 ```
 # Change the datatype from string to integer 
 .withColumn('salary', col('salary').cast('Integer'))
@@ -340,14 +366,54 @@ Reference: https://sparkbyexamples.com/pyspark/pyspark-withcolumn/
 </details>
 
 
-## 10.  row value regex - .split()
+## 12.  row value regex - .split()
 
 <details>
 
+period is '//.'
+
+ 
 ```
 # ABCD_3_C - splits [0]: ABCD, [1]:3, [2]:C
-.withColumn("vehicleId", F.split(F.col("vehicle.vehicleId"), "_")[0])\
+.withColumn("vehicleId", F.split(F.col("vehicle.vehicleId"), "_")[0]) AS (if_you_want_to_name)\
 
 ```
+
+</details>
+
+
+## 13. CROSS JOIN, UNION
+
+<details>
+
+* `.crossJoin` or `CROSS JOIN` is used to generate a paired combination of each row of the first table with each row of the second table. This join type is also known as cartesian join.
+
+```
+MeanName.crossJoin(DrinkName)
+```
+
+
+`CONCAT_WS` provides function to create table with more meaningful features such as 'Omelet-Orange Juice' and the column name to be MenuList.
+
+```
+SELECT CONCAT_WS('-',MealName,DrinkName) AS MenuList
+FROM Meals 
+CROSS JOIN Drinks
+```
+
+
+
+* `Union` method of the DataFrame is used to combine two DataFrame’s of the same structure/schema (combining rows). If schemas are not the same it returns an error. Union eliminates the duplicates but UnionAll combines two datasets including duplicate records. But, in spark both behave the same and use DataFrame duplicate function to remove duplicate rows (UNION ALL is deprecated in Spark).
+
+```
+.union('') or UNION 
+
+```
+
+***
+Reference: 
+https://www.sqlshack.com/sql-cross-join-with-examples/
+
+https://sparkbyexamples.com/spark/spark-dataframe-union-and-union-all/
 
 </details>
