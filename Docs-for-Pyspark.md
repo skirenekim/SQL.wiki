@@ -340,4 +340,14 @@ Reference: https://sparkbyexamples.com/pyspark/pyspark-withcolumn/
 </details>
 
 
-## 10.  row value regex 
+## 10.  row value regex - .split()
+
+<details>
+
+```
+# ABCD_3_C - splits [0]: ABCD, [1]:3, [2]:C
+.withColumn("vehicleId", F.split(F.col("vehicle.vehicleId"), "_")[0])\
+
+```
+
+</details>
