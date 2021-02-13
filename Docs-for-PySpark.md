@@ -224,6 +224,21 @@ Reference: https://sparkbyexamples.com/pyspark/pyspark-groupby-explained-with-ex
 
 <p>1. groupBy: collect the identical data into groups on DF and perform aggregate functions on the grouped data. <br />
 
+
+You need to do an aggregation function after groupBy, like min, max, or gag to make more than one aggregation by the same key columns or it will give you an error like "AttributeError: 'GroupedData' object has no attribute 'error message'".
+
+
+Or just don't use groupBy and orderBy and use it in SQL. 
+
+
+```
+.groupBy('date', 'Reason', 'Sub_Reason', 'AccountId')\
+
+#You need to have agg()
+.groupBy('date', 'Reason', 'Sub_Reason', 'AccountId').agg(F.count(F.col('AccountId')).alias("Total"))\
+```
+
+
 <p>2. orderBy: provides same function as sort() - sort one or more columns (both are ascending by default)  <br />
 
 `ASC/DESC` 
