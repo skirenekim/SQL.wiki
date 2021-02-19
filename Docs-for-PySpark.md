@@ -225,7 +225,7 @@ Reference: https://sparkbyexamples.com/pyspark/pyspark-groupby-explained-with-ex
 
 1. groupBy: collect the identical data into groups on DF and perform aggregate functions on the grouped data. 
 
-**cf)** You_ cannot _use show() on a GroupedData object _without using an aggregate function_. You need to do an aggregation function(e.g., sum, count, min, max, avg) after `groupBy()` to make more than one aggregation by the same key columns or it will give you an error like "AttributeError: 'GroupedData' object has no attribute 'error message'".
+**cf)** You _cannot_ use show() on a GroupedData object _without using an aggregate function_. You need to do an aggregation function(e.g., sum, count, min, max, avg) after `groupBy()` to make more than one aggregation by the same key columns or it will give you an error like "AttributeError: 'GroupedData' object has no attribute 'error message'".
 
 
 Or just don't use groupBy and orderBy and use it in SQL. 
