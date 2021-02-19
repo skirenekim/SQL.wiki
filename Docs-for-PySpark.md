@@ -235,7 +235,7 @@ Or just don't use groupBy and orderBy and use it in SQL.
 .groupBy('date', 'Reason', 'Sub_Reason', 'AccountId')\
 
 #You need to have agg()
-.groupBy('date', 'Reason', 'Sub_Reason', 'AccountId').agg(F.count(F.col('AccountId')).alias("Total"))\
+.groupBy('date', 'Reason', 'Sub_Reason', 'AccountId').agg(F.count(F.col('AccountId'))).alias("Total"))\
 ```
 
 
