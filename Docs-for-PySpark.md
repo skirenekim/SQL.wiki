@@ -72,9 +72,21 @@ load_schema.**(spark, '', '', '', '', '')\
      .orderBy()\
      .show(10, False)
 ```
+
+
+*cf* You need to save a table with .createOrReplaceTempView in the separate line/cell if using SQL to use data from different sources!!
+```
+result = spark.sql("""
+SELECT
+FROM
+GROUP BY
+WHERE
+""")
+```
+```
+result.createOrReplaceTempView('result')
+```
 </details>
-
-
 
 
 ## 3. **.sort() vs. orderBy('', ascending = False), ORDER BY**
@@ -381,23 +393,52 @@ Reference: https://sparkbyexamples.com/pyspark/pyspark-withcolumn/
 </details>
 
 
-## 12.  row value regex - .split()
+## 12.  row value regex - .split(), .regexp_replace()
 
 <details>
 
 period is '//.'
-
+white space '\\s' (all the white spaces '\\s+')
  
 ```
 # ABCD_3_C - splits [0]: ABCD, [1]:3, [2]:C
 .withColumn("vehicleId", F.split(F.col("vehicle.vehicleId"), "_")[0]) AS (if_you_want_to_name)\
 
+# Regex for multiple conditions
+.withColumn('vehicleId', F.split(F.col("vehicle.vehicleId", ",|:')[1])\ 
+
+# Remove all the white spaces 
+.regexp_replace('column name','s\\+', '')
+
 ```
 
 </details>
 
+## 13. .where (WHERE)
+<details>
+You can specify certain conditions that pyspark must meet when pulling out data.
 
-## 13. CROSS JOIN, UNION
+```
+#Pyspark
+load_schema.ingame(spark, 'pc', 'live', 'Ban', '2021-02-01', '2021-02-01')\
+       .select() \
+       .groupBy().agg() \
+       .where(CountLog > two) \
+       .show(10, False)
+
+#SQL
+sql.spark("""
+SELECT check.*, result.*
+FROM
+GROUP BY
+LEFT JOIN
+ON
+WHERE two > 1 
+""")
+```
+</details>
+
+## 14. CROSS JOIN, UNION
 
 <details>
 
