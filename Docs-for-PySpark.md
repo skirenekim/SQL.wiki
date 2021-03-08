@@ -435,6 +435,9 @@ LEFT JOIN
 ON
 WHERE two > 1 
 """)
+
+#applying to multiple columns 
+WHERE COALESCE (cheat.VictimPing, cheat.HitLocDiff, cheat.VictimLocDiff2D, cheat.VictimLocDiffZ) IS NOT NULL
 ```
 </details>
 
