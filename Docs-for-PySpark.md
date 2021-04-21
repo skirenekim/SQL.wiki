@@ -507,7 +507,7 @@ GROUP BY 1,2
 
 </details>
 
-***
+***<details>
 Reference: 
 https://www.sqlshack.com/sql-cross-join-with-examples/
 
