@@ -469,6 +469,43 @@ CROSS JOIN Drinks
 
 ```
 
+## 15. Read csv file to sparkDataframe
+<details>
+*first find your absolute path and see what is in your current directory. If there is a file you want proceed and if not, load your file to your current working directory. 
+
+```
+cwd = os.getcwd()  # Get the current working directory (cwd)
+files = os.listdir(cwd)  # Get all the files in that directory
+print("Files in %r: %s" % (cwd, files))
+```
+
+* Change pandas dataframe to spark dataframe
+```
+pddf = pd.read_csv("file.csv", names=['user'])
+df = spark.createDataFrame(pddf)
+df.show()
+df.printSchema()
+```
+
+* If you want to join other table using SQL, you first need to create global table! Then retrieve the table using 'global_temp.' API. 
+```
+df.createOrReplaceGlobalTempView('df')
+
+result = spark.sql("""
+SELECT user, language, IFNULL(COUNT(customer),0) AS Countustomer
+FROM(
+    SELECT user, customer 
+    FROM global_temp.df
+    LEFT JOIN reported 
+    ON df.user = reported.customer) AS A
+LEFT JOIN lang
+ON A.user = lang.accountid
+GROUP BY 1,2
+""")
+```
+
+<details/>
+
 ***
 Reference: 
 https://www.sqlshack.com/sql-cross-join-with-examples/
