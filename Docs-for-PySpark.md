@@ -468,6 +468,7 @@ CROSS JOIN Drinks
 .union('') or UNION 
 
 ```
+</details>
 
 ## 15. Read csv file to sparkDataframe
 <details>
@@ -504,7 +505,7 @@ GROUP BY 1,2
 """)
 ```
 
-<details/>
+</details>
 
 ***
 Reference: 
