@@ -510,6 +510,7 @@ GROUP BY 1,2
 ***
 <details>
 Reference: 
+
 https://www.sqlshack.com/sql-cross-join-with-examples/
 
 https://sparkbyexamples.com/spark/spark-dataframe-union-and-union-all/
