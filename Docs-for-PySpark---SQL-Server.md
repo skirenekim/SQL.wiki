@@ -393,7 +393,7 @@ Reference: https://sparkbyexamples.com/pyspark/pyspark-withcolumn/
 </details>
 
 
-## 12.  row value regex - .split(), .regexp_replace()
+## 12.  row value regex - .split(), .regexp_replace(), rlike()/RLIKE
 
 <details>
 
@@ -410,6 +410,11 @@ white space '\\s' (all the white spaces '\\s+')
 # Remove all the white spaces 
 .regexp_replace('column name','s\\+', '')
 
+# rlike
+# not like 'customer:typeA'
+.where((F.col('Account').rlike('customer:typeA') == False) 
+# like 'customer:typeA'
+.where(F.col('Account').rlike('customer:typeA')
 ```
 
 </details>
@@ -470,7 +475,41 @@ CROSS JOIN Drinks
 ```
 </details>
 
-## 15. Read csv file to sparkDataframe
+## 15. LAG(), LEAD()
+
+<details>
+* `LAG` let you query multiple rows in a table and do calculation. It returns values from a previous row in the table. In contrast, `LEAD` function allow you to return value from the next row. 
+```
+#LAG()
+# result 1
+SELECT dept_id, last_name, salary,
+       LAG (salary,1) OVER (ORDER BY salary) AS lower_salary
+FROM employees
+ 
+# result 2
+SELECT dept_id, last_name, salary,
+       LAG (salary,1) OVER (PARTITION BY dept_id ORDER BY salary) AS lower_salary
+FROM employees
+
+# dates
+datediff(to_date(logindate), LAG(to_date(logindate)) OVER(PARTITION BY user ORDER BY logindate)
+
+# result 3
+SELECT dept_id, last_name, salary,
+       LAG (salary,1) OVER (PARTITION BY dept_id ORDER BY salary) AS lower_salary
+FROM employees
+
+
+#LEAD()
+SELECT dept_id, last_name, salary,
+       LEAD (salary,1) OVER (PARTITION BY dept_id ORDER BY time) AS next_highest_salary_bytime
+FROM employees
+```
+
+</details>
+
+
+## 16. Read csv file to sparkDataframe
 <details>
 *first find your absolute path and see what is in your current directory. If there is a file you want proceed and if not, load your file to your current working directory. 
 
