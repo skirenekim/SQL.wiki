@@ -478,8 +478,8 @@ CROSS JOIN Drinks
 ## 15. LAG(), LEAD()
 
 <details>
-* `LAG` let you query multiple rows in a table and do calculation. It returns values from a previous row in the table. In contrast, `LEAD` function allow you to return value from the next row. 
 
+* `LAG` let you query multiple rows in a table and do calculation. It returns values from a previous row in the table. In contrast, `LEAD` function allow you to return value from the next row. 
 ```
 #LAG()
 #result 1
@@ -510,6 +510,7 @@ FROM employees
 
 ## 16. Read csv file to sparkDataframe
 <details>
+
 * first find your absolute path and see what is in your current directory. If there is a file you want proceed and if not, load your file to your current working directory. 
 
 ```
