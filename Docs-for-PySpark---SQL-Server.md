@@ -479,33 +479,32 @@ CROSS JOIN Drinks
 
 <details>
 * `LAG` let you query multiple rows in a table and do calculation. It returns values from a previous row in the table. In contrast, `LEAD` function allow you to return value from the next row. 
+
 ```
 #LAG()
-# result 1
+#result 1
 SELECT dept_id, last_name, salary,
        LAG (salary,1) OVER (ORDER BY salary) AS lower_salary
 FROM employees
  
-# result 2
+#result 2
 SELECT dept_id, last_name, salary,
        LAG (salary,1) OVER (PARTITION BY dept_id ORDER BY salary) AS lower_salary
 FROM employees
 
-# dates
+#dates
 datediff(to_date(logindate), LAG(to_date(logindate)) OVER(PARTITION BY user ORDER BY logindate)
 
-# result 3
+#result 3
 SELECT dept_id, last_name, salary,
        LAG (salary,1) OVER (PARTITION BY dept_id ORDER BY salary) AS lower_salary
 FROM employees
-
 
 #LEAD()
 SELECT dept_id, last_name, salary,
        LEAD (salary,1) OVER (PARTITION BY dept_id ORDER BY time) AS next_highest_salary_bytime
 FROM employees
 ```
-
 </details>
 
 
@@ -553,5 +552,7 @@ Reference:
 https://www.sqlshack.com/sql-cross-join-with-examples/
 
 https://sparkbyexamples.com/spark/spark-dataframe-union-and-union-all/
+
+https://www.techonthenet.com/sql_server/functions/lag.php
 
 </details>
