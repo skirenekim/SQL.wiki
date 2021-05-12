@@ -478,7 +478,7 @@ CROSS JOIN Drinks
 ## 15. LAG(), LEAD()
 
 <details>
- *  `LAG` let you query multiple rows in a table and do calculation. It returns values from a previous row in the table. In contrast, `LEAD` function allow you to return value from the next row. 
+* `LAG` let you query multiple rows in a table and do calculation. It returns values from a previous row in the table. In contrast, `LEAD` function allow you to return value from the next row. 
 
 ```
 #LAG()
@@ -510,7 +510,7 @@ FROM employees
 
 ## 16. Read csv file to sparkDataframe
 <details>
- * first find your absolute path and see what is in your current directory. If there is a file you want proceed and if not, load your file to your current working directory. 
+* first find your absolute path and see what is in your current directory. If there is a file you want proceed and if not, load your file to your current working directory. 
 
 ```
 cwd = os.getcwd()  # Get the current working directory (cwd)
@@ -518,7 +518,7 @@ files = os.listdir(cwd)  # Get all the files in that directory
 print("Files in %r: %s" % (cwd, files))
 ```
 
- * Change pandas dataframe to spark dataframe
+* Change pandas dataframe to spark dataframe
 ```
 pddf = pd.read_csv("file.csv", names=['user'])
 df = spark.createDataFrame(pddf)
@@ -526,7 +526,7 @@ df.show()
 df.printSchema()
 ```
 
- * If you want to join other table using SQL, you first need to create global table! Then retrieve the table using 'global_temp.' API. 
+* If you want to join other table using SQL, you first need to create global table! Then retrieve the table using 'global_temp.' API. 
 ```
 df.createOrReplaceGlobalTempView('df')
 
