@@ -507,8 +507,24 @@ FROM employees
 ```
 </details>
 
+## 16. WHERE LIKE 
 
-## 16. Read csv file to sparkDataframe
+<details>
+
+* Select rows containing certain values in SQL with `like` 
+
+```
+# Select values that contain 'happy_friday'
+
+SELECT date,type
+FROM table
+WHERE reason Like '%happy_friday%'
+GROUP BY 1,2
+
+```
+</details>
+
+## 17. Read csv file to sparkDataframe
 <details>
 
 * first find your absolute path and see what is in your current directory. If there is a file you want proceed and if not, load your file to your current working directory. 
