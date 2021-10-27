@@ -513,6 +513,13 @@ FROM employees
 
 * Select rows containing certain values in SQL with `like` 
 
+* % : Any string of zero or more characters.
+* _ : Any single character 
+    (ex. WHERE au_fname LIKE '_ean' -> Dean, Sean)
+* [] : Any single character within the specified range ([a-f]) or set ([abcdef]) 
+    (ex. WHERE au_lname LIKE '[C-P]arsen' -> Carsen, Larsen, Karsen)
+* [^] : Any single character _**not**_ within the specified range ([^a-f]) or set ([^abcdef])
+    (ex. WHERE au_lname LIKE 'de[^l]%' -> all author last names starting with de and where the following letter isn't l)
 ```
 # Select values that contain 'happy_friday'
 
