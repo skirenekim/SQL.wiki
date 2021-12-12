@@ -1,7 +1,7 @@
 1. Handling DateTime, Timestamp
 
 <details>
-Useful source to look at : [link](https://count.co/sql-resources/bigquery-standard-sql/string-functions-explained)
+Useful source to look at : https://count.co/sql-resources/bigquery-standard-sql/string-functions-explained
 
 * Extract only certain format such as year, month, hour 
 ```
