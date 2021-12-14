@@ -531,7 +531,66 @@ GROUP BY 1,2
 ```
 </details>
 
-## 17. Read csv file to sparkDataframe
+## 17. collect_set , collect_list
+<details>
+When you make extract values that satisfy multiple values from one column you can use **collect_set** or **collect_list**.
+
+* collect_set: Returns a set of objects with duplicate elements eliminated.
+* collect_list: Returns a list of objects with duplicates.
+```
+spark.sql("""
+    select date, session_id, accountId, collect_set(cheatType) as CollectCheat
+    from (
+        select date, session_id, character.accountId, cheatType
+        from cheat
+        where cheatType = 'abc' and
+            regexp_extract(description, 's:a:([^|]+)', 1) = 'false' and
+            regexp_extract(description, 'i:b:([^|]+)', 1) = 0 and 
+            regexp_extract(description, 's:c:([^|]+)', 1) = 'abcdefg'
+        union all
+        select distinct date, session_id, character.accountId, cheatType
+        from cheat
+        where cheatType == 'pear'
+        union all
+        select distinct date, session_id, character.accountId, cheatType
+        from cheat
+        where cheatType == 'apple')
+    group by 1,2,3
+""").show()
+>>> CollectCheat  [abc, pear, apple] 
+# if it was collect_list, duplicated elements are formed into list ->  [abc, abc, pear, apple, apple]   
+```
+Selecting accounts that has all three elements('abc', 'apple', 'pear')
+
+```
+spark.sql("""
+select distinct date, AccountId, 'everything' as Reason
+from(
+    select date, session_id, accountId, collect_set(cheatType) as CollectCheat
+    from (
+        select date, session_id, character.accountId, cheatType
+        from cheat
+        where cheatType = 'abc' and
+            regexp_extract(description, 's:a:([^|]+)', 1) = 'false' and
+            regexp_extract(description, 'i:b:([^|]+)', 1) = 0 and 
+            regexp_extract(description, 's:c:([^|]+)', 1) = 'abcdefg'
+        union all
+        select distinct date, session_id, character.accountId, cheatType
+        from cheat
+        where cheatType == 'pear'
+        union all
+        select distinct date, session_id, character.accountId, cheatType
+        from cheat
+        where cheatType == 'apple')
+    group by 1,2,3
+    having size(CollectCheat) = 3
+)
+```
+
+</details>
+
+
+## 18. Read csv file to sparkDataframe
 <details>
 
 * first find your absolute path and see what is in your current directory. If there is a file you want proceed and if not, load your file to your current working directory. 
