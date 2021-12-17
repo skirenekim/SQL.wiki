@@ -590,7 +590,7 @@ from(
 </details>
 
 
-## 18. Read csv file to sparkDataframe
+## 18. Read csv file to sparkDataframe & Spark DF to Pandas DF
 <details>
 
 * first find your absolute path and see what is in your current directory. If there is a file you want proceed and if not, load your file to your current working directory. 
@@ -624,6 +624,12 @@ LEFT JOIN lang
 ON A.user = lang.accountid
 GROUP BY 1,2
 """)
+```
+
+* Converting Spark DF to Pandas df 
+
+```
+df = spark.sql().toPandas()
 ```
 
 </details>
