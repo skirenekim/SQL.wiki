@@ -9,7 +9,16 @@ SELECT EXTRACT (year FROM datetime(date)) AS newdate, primary_type AS crime_type
 FROM `bigquery-public-data.chicago_crime.crime`
 GROUP BY 1,2,3
 ORDER BY 4 DESC
-LIMIT 200 
+LIMIT 200
+```
+
+```
+CREATE OR REPLACE TABLE insights.top_crimes AS
+SELECT primary_type AS crime_type, COUNT(DISTINCT unique_key) AS totalcases
+FROM `bigquery-public-data.chicago_crime.crime`
+GROUP BY 1
+ORDER BY 1 DESC
+LIMIT 100
 ```
 
 </details>
