@@ -589,8 +589,27 @@ from(
 
 </details>
 
+## 18. Percent To Total from the same table
+<details>
 
-## 18. Read csv file to sparkDataframe & Spark DF to Pandas DF
+* You can compute the percentage of certain value from the whole within the same table by using this query: 
+`sum()/sum(sum()) over()`
+
+```
+spark.sql("""
+select totalchanges, round(sum(totalusers)*100 /sum(sum(totalusers)) over (),3) as percentage
+from(
+    select totalchanges, count(userId) as totalusers
+    from table
+    group by 1)
+group by 1
+order by 1 desc
+""").show(100)
+```
+
+</details>
+
+## 19. Read csv file to sparkDataframe & Spark DF to Pandas DF
 <details>
 
 * first find your absolute path and see what is in your current directory. If there is a file you want proceed and if not, load your file to your current working directory. 
