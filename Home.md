@@ -1,3 +1,2 @@
 - BigQuery 
-- PySpark & Postgre SQL
-- DataBricks
+- PySpark & PostgreSQL & DataBricks
