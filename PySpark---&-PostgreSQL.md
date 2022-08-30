@@ -9,8 +9,11 @@ _code formatter for Jupyter lab_
 
 Pyspark and SQL API
 ```
-from pyspark.sql.types import*
+from pyspark.sql import SQLContext
+from pyspark.sql.types import *
+from pyspark.sql import *
 import pyspark.sql.functions as F
+
 ```
 </details>
 
